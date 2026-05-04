@@ -1,0 +1,7 @@
+Eksperimen 1
+Yang terjadi adalah muncul pop up atau alert bertuliskan "XSS!".
+Browser mengira teks yang dimasukkan adalah bagian dari kode program, bukan sekedar teks komentar, sehingga browser menjalankannya.
+Sejujurnya di browser ku, tidak muncul alert nya. Sepertinya karena ada kesalahan di vulnerable.html nya.
+
+Eksperimen 2
+<img src="x" onerror="alert('XSS via img!')"> bekerja karena ada atribut onerror. Browser mencoba memuat gambar dari sumber src="x". Karena file "x" tidak ada, terjadilah error. Atribut onerror sebagai event handler otomatis berjalan saat error terjadi. Isinya adalah JavaScript, jadi script tereksekusi.
